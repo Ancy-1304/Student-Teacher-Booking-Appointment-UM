@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointments</title>
+  <link rel="stylesheet" href="../tab.css">
+  <script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+    async function loadAppointments() {
+      const user = auth.currentUser;
+      const q = query(collection(db, "appointments"), where("studentId", "==", user.uid));
+      const snapshot = await getDocs(q);
+
+      const list = document.getElementById("appointmentsList");
+      list.innerHTML = "";
+      snapshot.forEach(docSnap => {
+        const data = docSnap.data();
+        const li = document.createElement("li");
+        li.textContent = `${data.date} - ${data.startAt} with Teacher: ${data.teacherId}`;
+        list.appendChild(li);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      auth.onAuthStateChanged((user) => {
+        if (user) {
+          loadAppointments();
+        } else {
+          window.location.href = "login.html";
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2>Your Appointments</h2>
+  <ul id="appointmentsList"></ul>
+</body>
+</html>

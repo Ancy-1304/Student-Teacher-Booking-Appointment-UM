@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Student Teacher Booking</title>
+  <link rel="stylesheet" href="../tab.css">
+  <script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      auth.onAuthStateChanged(async (user) => {
+        if (!user) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        const data = userDoc.data();
+        document.getElementById("welcome").innerText = `Welcome ${data.role}: ${data.email}`;
+
+        if (data.role === "student") {
+          document.getElementById("student-actions").style.display = "block";
+        } else if (data.role === "teacher") {
+          document.getElementById("teacher-actions").style.display = "block";
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2 id="welcome">Dashboard</h2>
+  <div id="student-actions" style="display:none;">
+    <a href="appointments.html">Book Appointment</a>
+  </div>
+  <div id="teacher-actions" style="display:none;">
+    <a href="slots.html">Manage Slots</a>
+    <a href="appointments.html">View Appointments</a>
+  </div>
+</body>
+</html>

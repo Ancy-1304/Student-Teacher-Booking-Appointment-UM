@@ -1,0 +1,39 @@
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+margin: 0;
+padding: 0;
+}
+
+
+header {
+background-color: #4CAF50;
+color: white;
+padding: 1rem;
+text-align: center;
+}
+
+
+button {
+margin: 0.5rem;
+padding: 0.5rem 1rem;
+border: none;
+background-color: #4CAF50;
+color: white;
+cursor: pointer;
+border-radius: 5px;
+}
+
+
+button:hover {
+background-color: #45a049;
+}
+
+
+#slots-container, #appointments-container {
+margin: 1rem 0;
+padding: 1rem;
+background-color: white;
+border-radius: 5px;
+box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
